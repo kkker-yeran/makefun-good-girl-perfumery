@@ -1,18 +1,31 @@
 #!/usr/bin/env python3
-"""Kitchen Perfumery: A Good Girl-Inspired Recipe (max 1000 chars)."""
-import argparse, os
-from pathlib import Path
-TEXT = "Good Girl-inspired kitchen perfume, 30 g (unofficial)\nProfile: almond-coffee top, tuberose/jasmine sambac heart, tonka-cacao-vanilla base.\nWeigh (cosmetic-grade): perfumer's alcohol 25.5 g; tuberose 0.8 g; tonka bean 0.8 g; coffee 0.7 g; almond 0.6 g; jasmine sambac 0.6 g; cacao 0.5 g; vanilla 0.5 g (absolutes/oils). Fragrance 4.5 g = 15%.\nSteps: 1) Stir tonka, cacao, vanilla in clean glass. 2) Add tuberose, jasmine sambac; stir 1 min. 3) Add almond, coffee last so the opening stays bright. 4) Add alcohol slowly, stir, funnel into dark glass, label date/ingredients.\nCure: cool/dark 2-3 weeks, shake daily in week 1; rest 1 more week if coffee smells harsh. Chill 24 h, paper-filter if cloudy. Test on paper weekly; wear only when coffee stops shouting over the tuberose.\nSafety: obey supplier IFRA/skin limits (pre-dilute/cut any oil over limit, top up with alcohol). Patch-test inside elbow 24 h; stop if red/itchy. Avoid eyes/broken skin; flammable until dry."
+import argparse
+import os
+
+TEXT = """Good Girl-inspired kitchen perfumery (original DIY, 10 g batch)
+Base: tonka bean absolute 0.30 g, cacao absolute 0.20 g, vanilla absolute 0.25 g.
+Heart: tuberose absolute 0.35 g, jasmine sambac absolute 0.30 g.
+Top: bitter almond oil (diluted, cosmetic grade) 0.10 g, coffee absolute 0.20 g.
+Carrier: perfumer alcohol 8.30 g. Total 10.00 g.
+Steps: weigh base into a clean glass vial, swirl until dissolved. Add heart oils, swirl again. Add top notes last, then alcohol. Cap, shake 30 seconds.
+Mature: rest in a dark cool place 14 days, shake daily for the first week. Label with date and batch. If almond smells harsh on day 3, rest 7 more days before judging. Strain if cloudy, bottle in dark glass.
+Use: patch-test on inner elbow for 24 hours first. Stop if irritated. Keep away from eyes, children, and open flame. For personal use only."""
+
+
 def main():
-    p = argparse.ArgumentParser(description="Write the entry text.")
-    p.add_argument("--output", default="/output/entry.txt")
-    args = p.parse_args()
-    assert TEXT and TEXT == TEXT.strip() and "  " not in TEXT
-    assert TEXT.isascii() and len(TEXT) <= 1000, len(TEXT)
-    out = Path(args.output)
-    out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(TEXT + "\n", encoding="utf-8")
-    os.chmod(out, 0o644)
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--output", default="/output/entry.txt")
+    args = parser.parse_args()
+    assert TEXT.isascii(), "text must be ASCII"
+    assert "  " not in TEXT, "no double spaces"
+    assert len(TEXT) <= 1000, len(TEXT)
+    parent = os.path.dirname(os.path.abspath(args.output))
+    os.makedirs(parent, exist_ok=True)
+    with open(args.output, "w", encoding="ascii", newline="\n") as f:
+        f.write(TEXT + "\n")
     print(TEXT)
+    print(len(TEXT))
+
+
 if __name__ == "__main__":
     main()
